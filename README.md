@@ -1,5 +1,7 @@
 ### EX7 Implementation of Link Analysis using HITS Algorithm
-### DATE: 
+### DATE: 01-12-2026
+### NAME: KOMALAVARSHINI.S
+### ERG No.: 212224230133
 ### AIM: To implement Link Analysis using HITS Algorithm in Python.
 ### Description:
 <div align = "justify">
@@ -32,57 +34,98 @@ in a network of web pages based on the structure of the links between them.
     <p>    Visualize using bar chart to represent authority and hub scores.
 
 ### Program:
+```
 
-```python
 import numpy as np
 import matplotlib.pyplot as plt
 
 def hits_algorithm(adjacency_matrix, max_iterations=100, tol=1.0e-6):
+
     num_nodes = len(adjacency_matrix)
+
     authority_scores = np.ones(num_nodes)
     hub_scores = np.ones(num_nodes)
-    
+
     for i in range(max_iterations):
+
         # Authority update
+        new_authority_scores = adjacency_matrix.T @ hub_scores
 
-             /*WRITE YOUR CODE HERE
-        
+        # Normalize authority scores
+        new_authority_scores = (
+            new_authority_scores /
+            np.linalg.norm(new_authority_scores)
+        )
+
         # Hub update
+        new_hub_scores = adjacency_matrix @ new_authority_scores
 
-             /*WRITE YOUR CODE HERE
-        
+        # Normalize hub scores
+        new_hub_scores = (
+            new_hub_scores /
+            np.linalg.norm(new_hub_scores)
+        )
+
         # Check convergence
+        authority_diff = np.linalg.norm(
+            new_authority_scores - authority_scores
+        )
 
-             /*WRITE YOUR CODE HERE
-        
+        hub_diff = np.linalg.norm(
+            new_hub_scores - hub_scores
+        )
+
         if authority_diff < tol and hub_diff < tol:
+            authority_scores = new_authority_scores
+            hub_scores = new_hub_scores
             break
-        
+
         authority_scores = new_authority_scores
         hub_scores = new_hub_scores
-    
+
     return authority_scores, hub_scores
 
-# Example adjacency matrix (replace this with your own data)
-# For simplicity, using a random adjacency matrix
+
+# Adjacency matrix
 adj_matrix = np.array([
-    [0, 1, 1],
-    [1, 0, 0],
-    [1, 0, 0]
+    [0, 1, 1, 0],
+    [0, 0, 1, 1],
+    [1, 0, 0, 0],
+    [1, 0, 1, 0]
 ])
 
 # Run HITS algorithm
 authority, hub = hits_algorithm(adj_matrix)
+
+# Print results
 for i in range(len(authority)):
-    print(f"Node {i}: Authority Score = {authority[i]:.4f}, Hub Score = {hub[i]:.4f}")
+    print(
+        f"Node {i}: Authority Score = {authority[i]:.4f}, "
+        f"Hub Score = {hub[i]:.4f}"
+    )
 
-# bar chart of authority vs hub scores
-
+# Bar chart of authority vs hub scores
 nodes = np.arange(len(authority))
 bar_width = 0.35
+
 plt.figure(figsize=(8, 6))
-plt.bar(nodes - bar_width/2, authority, bar_width, label='Authority', color='blue')
-plt.bar(nodes + bar_width/2, hub, bar_width, label='Hub', color='green')
+
+plt.bar(
+    nodes - bar_width/2,
+    authority,
+    bar_width,
+    label='Authority',
+    color='blue'
+)
+
+plt.bar(
+    nodes + bar_width/2,
+    hub,
+    bar_width,
+    label='Hub',
+    color='green'
+)
+
 plt.xlabel('Node')
 plt.ylabel('Scores')
 plt.title('Authority and Hub Scores for Each Node')
@@ -91,7 +134,8 @@ plt.legend()
 plt.tight_layout()
 plt.show()
 ```
-
 ### Output:
+<img width="933" height="667" alt="image" src="https://github.com/user-attachments/assets/28c8b908-3016-4235-85e0-89a0dda643cd" />
 
 ### Result:
+Thus, the HITS algorithm was successfully implemented using Python. The authority and hub scores of all four nodes were calculated and visualized using a bar chart.
